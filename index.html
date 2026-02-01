@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>PEAi Trader</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">🤖 PEAi Trader</div>
+            <div class="status-badge" id="statusBadge">Connecting...</div>
+        </div>
+
+        <!-- Symbol Info -->
+        <div class="symbol-card">
+            <div class="symbol-name" id="symbolName">EURUSD</div>
+            <div class="symbol-tf" id="timeframe">M15</div>
+        </div>
+
+        <!-- Signal Status -->
+        <div class="signal-section">
+            <div class="section-title">📊 Signal Status</div>
+            <div class="signal-grid">
+                <div class="signal-card buy" id="sigBuy">
+                    <div class="signal-icon">🟢</div>
+                    <div class="signal-label">BUY</div>
+                    <div class="signal-status" id="buyStatus">-</div>
+                </div>
+                <div class="signal-card sell" id="sigSell">
+                    <div class="signal-icon">🔴</div>
+                    <div class="signal-label">SELL</div>
+                    <div class="signal-status" id="sellStatus">-</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vote Pressure -->
+        <div class="data-section">
+            <div class="section-title">📈 Vote Pressure</div>
+            <div class="pressure-bar">
+                <div class="pressure-buy" id="pressureBuy" style="width: 50%"></div>
+                <div class="pressure-sell" id="pressureSell" style="width: 50%"></div>
+            </div>
+            <div class="pressure-labels">
+                <span class="buy-label">Buy: <span id="voteBuy">0</span></span>
+                <span class="sell-label">Sell: <span id="voteSell">0</span></span>
+            </div>
+        </div>
+
+        <!-- RUN Stats -->
+        <div class="data-section">
+            <div class="section-title">📊 Statistics</div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value" id="runB">0</div>
+                    <div class="stat-label">RUN B</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="runS">0</div>
+                    <div class="stat-label">RUN S</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="baseRange">0.00</div>
+                    <div class="stat-label">Base Range</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="intensity">0.00</div>
+                    <div class="stat-label">Intensity</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters Status -->
+        <div class="data-section">
+            <div class="section-title">🛡️ Filters</div>
+            <div class="filter-grid">
+                <div class="filter-item" id="filterTime">
+                    <span class="filter-icon">⏰</span>
+                    <span class="filter-label">Time</span>
+                </div>
+                <div class="filter-item" id="filterNews">
+                    <span class="filter-icon">📰</span>
+                    <span class="filter-label">News</span>
+                </div>
+                <div class="filter-item" id="filterAbn">
+                    <span class="filter-icon">⚡</span>
+                    <span class="filter-label">Abnormal</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Auto Trading Toggle -->
+        <div class="control-section">
+            <div class="section-title">⚙️ Auto Trading</div>
+            <div class="toggle-container">
+                <button class="toggle-btn" id="autoToggle" onclick="toggleAuto()">
+                    <span class="toggle-icon" id="autoIcon">⏸</span>
+                    <span class="toggle-text" id="autoText">AUTO OFF</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-section">
+            <button class="action-btn close-all" onclick="closeAllOrders()">
+                <span>❌</span> Close All Orders
+            </button>
+        </div>
+
+        <!-- Last Update -->
+        <div class="footer">
+            <span>Last Update: <span id="lastUpdate">-</span></span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
